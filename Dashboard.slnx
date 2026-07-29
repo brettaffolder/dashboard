@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Dashboard.Blazor/Dashboard.Blazor.csproj" Id="d521fd54-8c23-44c9-929f-56d434085c27" />
+  <Project Path="Dashboard.Core/Dashboard.Core.csproj" Id="1023eaac-7ef4-4c43-8385-a4f1300560f2" />
+</Solution>
