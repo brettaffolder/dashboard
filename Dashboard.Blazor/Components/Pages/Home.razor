@@ -1,7 +1,50 @@
 ﻿@page "/"
+@using Dashboard.Blazor.Data
+@inject MockData MockData
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Dashboard</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1 class="page-title">Overview</h1>
 
-Welcome to your new app.
+<div class="stats-grid">
+    @foreach (var stat in MockData.GetStats())
+    {
+        <div class="stat-card">
+            <div class="stat-icon">@stat.Icon</div>
+            <div class="stat-info">
+                <span class="stat-label">@stat.Label</span>
+                <span class="stat-value">@stat.Value.ToString("N0")</span>
+                <span class="stat-delta @(stat.Change >= 0 ? "positive" : "negative")">
+                    @(stat.Change >= 0 ? "+" : "")@stat.Change%
+                </span>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="charts-section">
+    <div class="chart-card">
+        <h3>Revenue Trend</h3>
+        <div class="chart-placeholder">
+            @foreach (var point in MockData.GetRevenueTrend())
+            {
+                <div class="bar" style="height: @(point.Value * 100 / MockData.MaxRevenue)%; background-color: var(--primary-color);">
+                    <span>@point.Month</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>User Activity</h3>
+        <div class="activity-list">
+            @foreach (var activity in MockData.GetRecentActivity().Take(5))
+            {
+                <div class="activity-item">
+                    <span class="activity-time">@activity.Time</span>
+                    <span class="activity-desc">@activity.Description</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>

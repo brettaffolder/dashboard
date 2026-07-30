@@ -1,0 +1,114 @@
+﻿@page "/analytics"
+@using Dashboard.Blazor.Data
+@inject MockData MockData
+@rendermode InteractiveServer
+
+<PageTitle>Analytics</PageTitle>
+
+<div class="analytics-header">
+    <h1 class="page-title">Analytics</h1>
+    <div class="date-range">
+        <select class="date-select">
+            <option>Last 7 days</option>
+            <option selected>Last 30 days</option>
+            <option>Last 90 days</option>
+        </select>
+    </div>
+</div>
+
+<div class="metrics-row">
+    @foreach (var metric in MockData.GetAnalyticsMetrics())
+    {
+        <div class="metric-tile @(metric.Change >= 0 ? "positive" : "negative")">
+            <div class="metric-header">
+                <span class="metric-name">@metric.Name</span>
+                <span class="metric-change">@((metric.Change >= 0 ? "+" : "") + metric.Change.ToString("0.0") + "%")</span>
+            </div>
+            <div class="metric-value">@metric.Value.ToString("#,##0")</div>
+            <div class="metric-bar">
+                <div class="metric-progress" style="width: @(Math.Min(metric.Percentage, 100))%;
+                background-color: @(metric.Change >= 0 ? "var(--green)" : "var(--accent-negative)");"></div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="analytics-grid">
+    <div class="panel panel-large">
+        <div class="panel-header">
+            <h3>Traffic Sources</h3>
+        </div>
+        <div class="source-list">
+            @foreach (var source in MockData.GetTrafficSources())
+            {
+                <div class="source-item">
+                    <div class="source-info">
+                        <span class="source-name">@source.Source</span>
+                        <span class="source-count">@source.Count.ToString("#,##0") visits</span>
+                    </div>
+                    <div class="source-bar">
+                        <div class="source-progress" style="width: @(source.Percentage)%;
+                        background-color: var(--orange);"></div>
+                    </div>
+                    <span class="source-percentage">@source.Percentage.ToString("0")%</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="panel panel-small">
+        <div class="panel-header">
+            <h3>Device Breakdown</h3>
+        </div>
+        <div class="device-chart">
+            @for (int i = 0; i < MockData.GetDevices().Count; i++)
+            {
+                var device = MockData.GetDevices()[i];
+                var deviceColor = GetDeviceColor(i);
+                <div class="device-item">
+                    <div class="device-ring" style="--ring-color: @deviceColor;">
+                        <div class="device-ring-inner"></div>
+                        <span class="device-icon">@device.Icon</span>
+                    </div>
+                    <div class="device-label">
+                        <span>@device.Name</span>
+                        <span>@device.Percentage.ToString("0")%</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="table-panel">
+    <div class="panel-header">
+        <h3>Top Performing Pages</h3>
+    </div>
+    <div class="data-table">
+        <div class="table-header">
+            <span>Page</span>
+            <span>Views</span>
+            <span>Unique</span>
+            <span>Avg Time</span>
+        </div>
+        @foreach (var p in MockData.GetTopPages())
+        {
+            <div class="table-row">
+                <span class="cell cell-page">@p.Url</span>
+                <span class="cell cell-number">@p.Views.ToString("#,##0")</span>
+                <span class="cell cell-number">@p.Unique.ToString("#,##0")</span>
+                <span class="cell cell-number">@p.AvgTime</span>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string GetDeviceColor(int index) => index switch
+    {
+        0 => "#c98c63", // Desktop - orange
+        1 => "#6fa886", // Mobile - green
+        2 => "#b8a48a", // Tablet - neutral
+        _ => "#a3a098"
+    };
+}

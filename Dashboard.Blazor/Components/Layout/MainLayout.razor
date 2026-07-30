@@ -1,9 +1,19 @@
 ﻿@inherits LayoutComponentBase
+@inject NavigationManager Nav
 
-@Body
+<div class="dashboard-container">
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>Dashboard</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/" class="@(Nav.ToAbsoluteUri("/").ToString() == Nav.Uri ? "active" : "")">Overview</a></li>
+            <li><a href="/analytics" class="@(Nav.ToAbsoluteUri("/analytics").ToString() == Nav.Uri ? "active" : "")">Analytics</a></li>
+            <li><a href="/settings" class="@(Nav.ToAbsoluteUri("/settings").ToString() == Nav.Uri ? "active" : "")">Settings</a></li>
+        </ul>
+    </nav>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+    <main class="main-content">
+        @Body
+    </main>
 </div>
